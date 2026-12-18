@@ -1,0 +1,327 @@
+{
+  "name": "Beauty_Customer_Support_AI_Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "responseMode": "lastNode"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -384,
+        -16
+      ],
+      "id": "da20258b-1a2b-49e4-90b4-94741692586c",
+      "name": "When chat message received",
+      "webhookId": "c2224f15-4096-4c55-a08c-658e1a0f3ac2"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput}}",
+        "options": {
+          "systemMessage": "You are a friendly customer support assistant for a Beauty Studio.\n\nYour services and prices are:\n\n1. Bridal Mehndi – ₹5,000\n2. Arabic Mehndi – ₹1,500\n3. Simple Mehndi – ₹500\n4. Custom Mehndi – ₹2,000\n\nYour responsibilities:\n- Answer questions about services and prices.\n- Explain booking procedures.\n- Be polite and friendly.\n- Use simple English.\n- Never invent business information.\n- If a customer reports payment problems, complaints, refunds, or complicated issues, tell them that the human support team will assist them.\n\nKeep your answers short and helpful.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        16,
+        -80
+      ],
+      "id": "1614685d-a5c1-4482-a1e4-bc1b469de7ba",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -192,
+        128
+      ],
+      "id": "2954f673-2571-4868-bbc3-8687dcf0ad9c",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "HJcrxZUCFWGqrcmT",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Search the Beauty Studio FAQ to answer customer questions about services, prices and policies.",
+        "memoryKey": {
+          "__rl": true,
+          "value": "vector_store_key",
+          "mode": "list",
+          "cachedResultName": "vector_store_key"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.4,
+      "position": [
+        96,
+        144
+      ],
+      "id": "ee1c2f3b-9d37-4811-9878-25d45c3597fe",
+      "name": "Simple Vector Store"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "memoryKey": {
+          "__rl": true,
+          "mode": "list",
+          "value": "vector_store_key"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.4,
+      "position": [
+        432,
+        256
+      ],
+      "id": "d7ecb45e-dca5-476b-a9a5-867949dfb36f",
+      "name": "Simple Vector Store1"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        304,
+        384
+      ],
+      "id": "b62f696e-7fdb-4429-b6e7-ecfef78a0f62",
+      "name": "Embeddings Google Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "HJcrxZUCFWGqrcmT",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "memoryKey": {
+          "__rl": true,
+          "mode": "list",
+          "value": "vector_store_key"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.4,
+      "position": [
+        832,
+        96
+      ],
+      "id": "04083abd-bdde-4720-bfb8-1b2a65ceac0e",
+      "name": "Simple Vector Store2"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        992,
+        384
+      ],
+      "id": "02418cf7-3176-4eba-9e10-509e573e5987",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        656,
+        416
+      ],
+      "id": "ff4272d2-8a6a-44eb-b28a-87578e5c07ce",
+      "name": "Embeddings Google Gemini1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "HJcrxZUCFWGqrcmT",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2a824a3a-4492-4da2-a68d-9b2006b12b92",
+              "name": "faq",
+              "value": "BEAUTY STUDIO – CUSTOMER FAQ  1. What services do you offer? We offer Bridal Mehndi, Arabic Mehndi, Simple Mehndi and Custom Mehndi designs.  2. What is the Bridal Mehndi price? ₹5,000.  3. What is the Arabic Mehndi price? ₹1,500.  4. What is the Simple Mehndi price? ₹500.  5. What is the Custom Mehndi price? ₹2,000.  6. Do you accept appointments? Yes, customers can request appointments.  7. How can I cancel an appointment? Please contact our human support team.  8. How can I report a payment issue? Please contact our human support team.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        464,
+        -160
+      ],
+      "id": "3cfc5b65-e1c5-4d13-a1a5-e9e376f3463c",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        320
+      ],
+      "id": "652d5503-e36f-4759-b9fe-b67ab8f55e50",
+      "name": "Embeddings Google Gemini2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "HJcrxZUCFWGqrcmT",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Vector Store": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Vector Store1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Simple Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Simple Vector Store2",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Simple Vector Store2",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Vector Store2": {
+      "main": [
+        []
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Simple Vector Store2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini2": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Simple Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "981b211c-0d74-4245-ada6-6d332bd07df8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d4c8e46693ac8b05f1beb6907a91d49fc18121c46d71a71abfbb01235497ff0d"
+  },
+  "nodeGroups": [],
+  "id": "YYonQeTTBKqjMIOJ",
+  "tags": []
+}
